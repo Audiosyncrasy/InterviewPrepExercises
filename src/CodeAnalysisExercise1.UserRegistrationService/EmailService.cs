@@ -1,6 +1,6 @@
 ﻿namespace CodeAnalysisExercise1.UserRegistrationService
 {
-    public class EmailService
+    public class EmailService : IEmailService
     {
         public void SendEmail(string to, string subject, string body)
         {
