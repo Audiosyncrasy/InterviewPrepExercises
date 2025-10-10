@@ -54,13 +54,13 @@ namespace CodeAnalysisExercise1.UserRegistrationService
     public class UserRegistrationServiceIdeal
     {
         private readonly IUserRepository _userRepository;
-        private readonly IEmailService _emailService;
+        private readonly IEmailServiceIdeal _emailService;
         private readonly ILogger<UserRegistrationServiceIdeal> _logger;
         private readonly IPasswordHasher _passwordHasher;
 
         public UserRegistrationServiceIdeal(
             IUserRepository userRepository,
-            IEmailService emailService,
+            IEmailServiceIdeal emailService,
             ILogger<UserRegistrationServiceIdeal> logger,
             IPasswordHasher passwordHasher)
         {
@@ -150,7 +150,7 @@ namespace CodeAnalysisExercise1.UserRegistrationService
     }
 
     // Updated interfaces
-    public interface IEmailService
+    public interface IEmailServiceIdeal
     {
         Task SendEmailAsync(string to, string subject, string body);
     }
