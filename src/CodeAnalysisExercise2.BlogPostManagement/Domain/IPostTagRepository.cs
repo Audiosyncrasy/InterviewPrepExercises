@@ -4,6 +4,6 @@ namespace CodeAnalysisExercise2.BlogPostManagement.Domain
 {
     public interface IPostTagRepository
     {
-        Task AddAsync(PostTag postTag);
+        void Add(PostTag postTag);
     }
 }

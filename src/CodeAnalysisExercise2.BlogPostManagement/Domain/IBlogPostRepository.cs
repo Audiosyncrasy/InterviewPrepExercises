@@ -4,6 +4,6 @@ namespace CodeAnalysisExercise2.BlogPostManagement.Domain
 {
     public interface IBlogPostRepository
     {
-        public Task AddBlogPostAsync(BlogPost blogPost);
+        public void AddBlogPost(BlogPost blogPost);
     }
 }

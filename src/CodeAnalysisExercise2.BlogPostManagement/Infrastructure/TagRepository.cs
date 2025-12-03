@@ -14,21 +14,14 @@ namespace CodeAnalysisExercise2.BlogPostManagement.Infrastructure
             _context = context;
         }
 
-        public async Task AddAsync(Tag tag)
+        public void Add(Tag tag)
         {
-            await _context.Tags.AddAsync(tag);
+            _context.Tags.Add(tag);
         }
 
-        public async Task AddByNameAsync(string tagName)
+        public Task<Tag?> GetByNameAsync(string tagName)
         {
-            var tag = new Tag() { Name = tagName };
-
-            await _context.Tags.AddAsync(tag);
-        }
-
-        public Task<Tag> GetByNameAsync(string tagName)
-        {
-            return _context.Tags.FirstAsync(t => t.Name == tagName);
+            return _context.Tags.FirstOrDefaultAsync(t => t.Name == tagName);
         }
 
         public async Task<bool> ExistsByNameAsync(string tagName)

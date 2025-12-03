@@ -13,9 +13,9 @@ namespace CodeAnalysisExercise2.BlogPostManagement.Infrastructure
             _context = context;
         }
 
-        public async Task AddAsync(PostTag postTag)
+        public void Add(PostTag postTag)
         {
-            await _context.PostTags.AddAsync(postTag);
+            _context.PostTags.Add(postTag);
         }
     }
 }

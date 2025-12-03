@@ -25,7 +25,7 @@ namespace CodeAnalysisExercise2.BlogPostManagement
             if (string.IsNullOrWhiteSpace(content))
                 return CreateBlogPostResult.Fail("Blog content cannot be empty");
 
-            // Create the blog post
+            // TODO: Implement error handling and try/catch
             var post = new BlogPost
             {
                 AuthorId = authorId,
@@ -34,20 +34,22 @@ namespace CodeAnalysisExercise2.BlogPostManagement
                 PublishedDate = DateTime.UtcNow
             };
 
-            await _unitOfWork.BlogPosts.AddBlogPostAsync(post);
+            _unitOfWork.BlogPosts.AddBlogPost(post);
 
             // Handle tags
             foreach (var tagName in tagNames)
             {
-                Tag tag;
+                Tag? tag;
                 if (!await _unitOfWork.Tags.ExistsByNameAsync(tagName))
                 {
                     tag = new Tag { Name = tagName };
-                    await _unitOfWork.Tags.AddAsync(tag);
+                    _unitOfWork.Tags.Add(tag);
                 }
                 else
                 {
                     tag = await _unitOfWork.Tags.GetByNameAsync(tagName);
+                    if (tag == null)
+                        return CreateBlogPostResult.Fail($"Tag '{tagName}' not found");
                 }
 
                 // Create post-tag relationship
@@ -56,7 +58,7 @@ namespace CodeAnalysisExercise2.BlogPostManagement
                     Post = post,
                     Tag = tag
                 };
-                await _unitOfWork.PostTags.AddAsync(postTag);
+                _unitOfWork.PostTags.Add(postTag);
             }
 
             await _unitOfWork.SaveChangesAsync();

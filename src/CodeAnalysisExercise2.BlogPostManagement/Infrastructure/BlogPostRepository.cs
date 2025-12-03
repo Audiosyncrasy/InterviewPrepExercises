@@ -14,9 +14,9 @@ namespace CodeAnalysisExercise2.BlogPostManagement.Infrastructure
             _context = context;
         }
 
-        public async Task AddBlogPostAsync(BlogPost blogPost)
+        public void AddBlogPost(BlogPost blogPost)
         {
-            await _context.BlogPosts.AddAsync(blogPost);
+            _context.BlogPosts.Add(blogPost);
         }
     }
 }
